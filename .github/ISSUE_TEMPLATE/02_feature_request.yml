@@ -1,0 +1,134 @@
+name: Feature request
+description: Suggest an improvement to CHEF iQ Cloud + Bluetooth.
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Review the [README](https://github.com/saleend/chef-iq-cloud/blob/main/README.md), [existing issues](https://github.com/saleend/chef-iq-cloud/issues) and [SECURITY.md](https://github.com/saleend/chef-iq-cloud/blob/main/SECURITY.md).
+        Issues are public. Never share credentials, tokens, signed URLs, device identifiers, configuration exports or raw captures. Report vulnerabilities according to SECURITY.md.
+  - type: checkboxes
+    attributes:
+      label: Before submitting
+      options:
+        - label: I reviewed current capabilities and searched existing requests.
+          required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Feature category
+      multiple: true
+      options:
+        - Installation or configuration
+        - Authentication
+        - Hub or probe compatibility
+        - Wi-Fi monitoring
+        - Bluetooth monitoring
+        - Combined temperature selection
+        - Cook status, steps or timers
+        - Notifications or events
+        - Experimental cooking controls
+        - Cook recovery or reliability
+        - App synchronization
+        - Recipe browsing or presets
+        - Editing active cooks
+        - Mobile push notifications
+        - Dashboard examples or automations
+        - Regional compatibility
+        - Privacy or security improvements
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed feature
+    validations:
+      required: true
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Example use case
+    validations:
+      required: true
+  - type: dropdown
+    id: app
+    attributes:
+      label: Available in official app?
+      options: ["Yes", Partially, "No", Unknown, Not applicable]
+  - type: dropdown
+    id: entity
+    attributes:
+      label: Expected functionality
+      multiple: true
+      options: [Read-only sensor, Binary sensor, Event, Notification, Dashboard or automation example, Configuration option, Text or number entity, Button or action, Device support, Documentation, Unknown]
+  - type: input
+    id: hub
+    attributes:
+      label: Relevant hub model (no unique identifiers)
+  - type: input
+    id: version
+    attributes:
+      label: Integration version
+      placeholder: "0.3.3"
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant Core version
+  - type: markdown
+    attributes:
+      value: |
+        Read-only monitoring must remain the default. Cooking controls are experimental and explicitly opt-in. New features must not silently enable controls, bypass recovery protections or interfere with other active sessions. Vendor behavior may require further testing.
+  - type: dropdown
+    id: writes
+    attributes:
+      label: Would this change hub or account state?
+      options: [No - read-only, Yes - hub commands, Yes - cloud or history changes, Yes - both, Unknown, Not applicable]
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Safety and reliability considerations
+      placeholder: |
+        Explicit opt-in:
+        Disconnect or timeout behavior:
+        Other sessions affected:
+        Duplicate commands:
+        Recovery of uncertain operations:
+  - type: dropdown
+    id: permissions
+    attributes:
+      label: Additional account data or permissions needed?
+      options: ["No", "Yes", Unknown, Not applicable]
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives or workarounds
+  - type: dropdown
+    id: testing
+    attributes:
+      label: Willing to help test?
+      options: [Yes - read-only, Yes - controlled testing with spare probes, Possibly, "No"]
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional sanitized context
+  - type: checkboxes
+    attributes:
+      label: Privacy and safety
+      options:
+        - label: I removed credentials, tokens, personal information and device identifiers.
+          required: true
+        - label: I understand cooking controls must remain experimental and explicitly opt-in.
+          required: true
+        - label: I understand unofficial functionality may not be feasible across all devices and regions.
+          required: true
