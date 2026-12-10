@@ -1,0 +1,193 @@
+name: Bug report
+description: Report a problem with CHEF iQ Cloud + Bluetooth.
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Review the [README](https://github.com/saleend/chef-iq-cloud/blob/main/README.md), [existing issues](https://github.com/saleend/chef-iq-cloud/issues) and [SECURITY.md](https://github.com/saleend/chef-iq-cloud/blob/main/SECURITY.md).
+        Issues are public. Never include passwords, emails, tokens, cookies, signed URLs, hub/probe addresses, serial numbers, unique IDs, config-entry exports, backups or raw protocol captures. Redact logs and screenshots. Report vulnerabilities according to SECURITY.md.
+  - type: checkboxes
+    attributes:
+      label: Before submitting
+      options:
+        - label: I reviewed the README and searched existing issues.
+          required: true
+  - type: input
+    id: version
+    attributes:
+      label: Integration version
+      placeholder: "0.3.3"
+    validations:
+      required: true
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant Core version
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Installation method
+      options: [HACS catalog, Custom repository, Manual installation, Development checkout, Unknown]
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: HA installation type and hardware
+      placeholder: HA OS on Raspberry Pi 4
+  - type: input
+    id: upgrade
+    attributes:
+      label: Installation history and previous working version
+      placeholder: Fresh install or upgrade from 0.3.2
+  - type: input
+    id: hub
+    attributes:
+      label: Hub model and firmware
+      description: Model and firmware only, no unique identifiers.
+      placeholder: CQ60-3C-HUB
+  - type: input
+    id: probes
+    attributes:
+      label: Total and affected probe count
+      placeholder: 3 total, 1 affected
+  - type: dropdown
+    id: region
+    attributes:
+      label: Account region
+      options: [United States, Canada, Europe / UK, Other, Unknown, Prefer not to disclose]
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected functionality
+      multiple: true
+      options:
+        - HACS discovery or installation
+        - Setup or authentication
+        - Session refresh or reconnection
+        - Hub or probe discovery
+        - Wi-Fi food or ambient temperature
+        - Bluetooth temperature
+        - Combined temperature selection
+        - Missing or unavailable entities
+        - Cook status, steps or timers
+        - Notifications or events
+        - Experimental Start
+        - Experimental Continue
+        - Experimental End
+        - Previous cook start recovery
+        - App synchronization
+        - Hub reset or lost sessions
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: auth
+    attributes:
+      label: Authentication method
+      options: [Normal sign-in, Saved-session import, Existing session, Unknown / Not applicable]
+  - type: dropdown
+    id: bluetooth
+    attributes:
+      label: Official CHEF iQ Bluetooth integration
+      options: [Installed and working, Installed but unavailable, Not installed, Unknown]
+  - type: input
+    id: adapter
+    attributes:
+      label: Bluetooth adapter or proxy type
+  - type: dropdown
+    id: app
+    attributes:
+      label: Official CHEF iQ app status
+      options: [Works normally, Same problem, Hub disconnected, Authentication failure, Not checked]
+  - type: dropdown
+    id: controls
+    attributes:
+      label: Experimental cooking controls
+      options: [Disabled - read-only monitoring, Enabled - experimental controls, Unknown]
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Describe the problem
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Do not repeat unsafe actions or disrupt active cooks.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: Frequency
+      options: [Every time, Intermittent, After restart, After disconnection, After upgrade, Once, Unknown]
+  - type: textarea
+    id: readings
+    attributes:
+      label: Temperature and connectivity details
+      placeholder: |
+        Hub online in app:
+        Wi-Fi food / ambient readings:
+        Bluetooth readings:
+        Combined readings:
+        Units and approximate reading age:
+        Unavailable or recovered after reconnect:
+        Use generic probe labels.
+  - type: markdown
+    attributes:
+      value: |
+        Cooking controls are disabled by default and experimental. An earlier version preceded a hub reset that cleared sessions; the cause is unconfirmed. Do not enable controls just to reproduce monitoring issues. Use spare probes for controlled testing and independent cooking supervision. If Start is uncertain, inspect the official app before retrying; do not bypass the persistent journal or replay commands.
+  - type: textarea
+    id: cook
+    attributes:
+      label: Cooking-control details (optional)
+      placeholder: |
+        Cook created in HA or app:
+        Generic probe label:
+        Action (Start, Continue, End, Check previous cook start):
+        State before and after:
+        Target and flip/wrap thresholds (F), rest (minutes):
+        Waiting for heat detection:
+        App synchronization:
+        Journal blocked retry:
+        Recovery checked after inspecting app:
+        Other sessions affected or hub reset:
+  - type: textarea
+    id: troubleshooting
+    attributes:
+      label: Troubleshooting already performed
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted Home Assistant logs (optional)
+      description: Relevant chef_iq_cloud excerpts only. Omit if unsafe to share.
+      render: text
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional sanitized context
+  - type: checkboxes
+    attributes:
+      label: Privacy and safety
+      options:
+        - label: I removed credentials, account details and device identifiers from all text and attachments.
+          required: true
+        - label: I understand cooking controls are experimental and opt-in.
+          required: true
+        - label: I do not rely on this integration alone for cooking safety.
+          required: true
